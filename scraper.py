@@ -83,10 +83,6 @@ def parse_downloads(soup: BeautifulSoup, category: str) -> list[dict]:
         date_match = re.search(r"Stand:\s*(\d{2}\.\d{2}\.\d{4})", caption)
         date = date_match.group(1) if date_match else ""
 
-        # Tamaño
-        size_match = re.search(r"([\d,.]+\s*(?:MB|kB))", caption)
-        size = size_match.group(1) if size_match else ""
-
         # Año: priorizar el de la fecha, fallback al título
         year = ""
         if date:
@@ -101,7 +97,6 @@ def parse_downloads(soup: BeautifulSoup, category: str) -> list[dict]:
             "categoría":         category,
             "año":               year,
             "fecha_publicación": date,
-            "tamaño":            size,
             "url_pdf":           pdf_url,
         })
 
@@ -192,7 +187,7 @@ def main():
     output_file = "berlin_immobilienmarktberichte.csv"
     fieldnames = [
         "título", "categoría", "año",
-        "fecha_publicación", "tamaño", "url_pdf",
+        "fecha_publicación", "url_pdf",
     ]
 
     # Ordenar: año descendente, luego categoría
